@@ -32,7 +32,7 @@ require "./delegators"
 
 require "./lib/cmark/readme_renderer"
 
-Lustra::SQL.add_connection("monitoring", ENV["DATABASE_URL"])
+Lustra::SQL.init("monitoring", ENV["DATABASE_URL"])
 
 require "./routes/*"
 
