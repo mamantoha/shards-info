@@ -131,7 +131,7 @@ shards:
 
   lustra:
     git: https://github.com/crystal-garage/lustra.git
-    version: 0.18.3+git.commit.0741d3ce125e51e2e6045dd44c07c8337c6be89b
+    version: 0.18.3+git.commit.3eee037dde441b2786e5cddbafb579a3bf8432c1
 
   mosquito:
     git: https://github.com/mosquito-cr/mosquito.git
