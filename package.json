@@ -40,7 +40,7 @@
     "d3-cloud": "^2.0.1",
     "jquery": "^4.1.0",
     "moveto": "^1.8.2",
-    "sass": "^1.109.0"
+    "sass": "^2.2.0"
   },
   "allowScripts": {
     "@parcel/watcher@2.6.0": true
