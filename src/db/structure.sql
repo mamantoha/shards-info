@@ -2,10 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict e1GM2QdWJc4zE5me0r44uH91JQBf9URh23eW2XYzalRoIG4DBw9MGWccCCoZN7K
 
--- Dumped from database version 18.6
--- Dumped by pg_dump version 18.6
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -1140,16 +1137,12 @@ ALTER TABLE ONLY public.repository_tags
 -- PostgreSQL database dump complete
 --
 
-\unrestrict e1GM2QdWJc4zE5me0r44uH91JQBf9URh23eW2XYzalRoIG4DBw9MGWccCCoZN7K
 
 --
 -- PostgreSQL database dump
 --
 
-\restrict w4jUtnUlohFyHerYfrAfjNsj0gMN0cVNrqY1tCcv7rQY3LzfWoZGQzwZzde0k4s
 
--- Dumped from database version 18.6
--- Dumped by pg_dump version 18.6
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -1193,5 +1186,4 @@ INSERT INTO public.__lustra_metadatas VALUES ('migration', '1789372613');
 -- PostgreSQL database dump complete
 --
 
-\unrestrict w4jUtnUlohFyHerYfrAfjNsj0gMN0cVNrqY1tCcv7rQY3LzfWoZGQzwZzde0k4s
 

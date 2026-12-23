@@ -42,48 +42,16 @@ To refresh counts manually:
 REFRESH MATERIALIZED VIEW CONCURRENTLY public.repository_statistics;
 ```
 
-### Database Operations (Makefile)
+### Database operations
 
-We use a Makefile to automate database schema dumps and restoration. Available commands:
+- After each migration, run `crystal src/cli.cr db dump`. Commit
+  `src/db/structure.sql` with the migration. The file contains the schema and
+  the records of applied migrations. It contains no other data.
+- Create an empty database, then run `crystal src/cli.cr db load` to load the
+  file into that database.
+- To use a different database, set `DATABASE_URL`.
 
-#### Dump database schema and migrations
-
-```
-make db-dump
-```
-
-This dumps both the schema and migration metadata (__lustra_metadatas table) into `src/db/structure.sql`.
-
-#### Dump schema only
-
-```
-make db-dump-schema
-```
-
-#### Dump migrations metadata only
-
-```
-make db-dump-migrations
-```
-
-#### Restore from dump
-
-```
-make db-restore
-```
-
-#### Using a different database
-
-```
-make db-dump DB_NAME=your_database_name
-make db-restore DB_NAME=your_database_name
-```
-
-#### View all available commands
-
-```
-make help
-```
+Make sure that `pg_dump` and `psql` are on `PATH`.
 
 ### Frontend
 
