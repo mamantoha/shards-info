@@ -7,7 +7,7 @@ shards:
 
   ameba:
     git: https://github.com/crystal-ameba/ameba.git
-    version: 1.7.1-dev+git.commit.f94ddd09ff07cb99d67b31b64a9ebb2f2b19a267
+    version: 1.8.0-dev+git.commit.e6f6f12ed4afcb87846d70150beca1b56b79da64
 
   any_hash:
     git: https://github.com/sija/any_hash.cr.git
@@ -27,7 +27,7 @@ shards:
 
   cache:
     git: https://github.com/crystal-cache/cache.git
-    version: 1.2.0
+    version: 1.2.1
 
   cadmium_transliterator:
     git: https://github.com/cadmiumcr/transliterator.git
@@ -123,7 +123,7 @@ shards:
 
   kemal-session-redis-engine:
     git: https://github.com/crystal-garage/kemal-session-redis-engine.git
-    version: 1.4.0+git.commit.58bd15cf61ea75dae6f5caaa9259f3ecdfb08ba6
+    version: 1.5.0+git.commit.701019f86325a20046260b1bd4509ee05185e51f
 
   kilt:
     git: https://github.com/jeromegn/kilt.git
@@ -131,7 +131,7 @@ shards:
 
   lustra:
     git: https://github.com/crystal-garage/lustra.git
-    version: 0.18.3+git.commit.3eee037dde441b2786e5cddbafb579a3bf8432c1
+    version: 0.18.3+git.commit.0174f4850dbd2cefa4f4355eda4fbbb734e188e1
 
   mosquito:
     git: https://github.com/mosquito-cr/mosquito.git
@@ -147,7 +147,7 @@ shards:
 
   pg:
     git: https://github.com/will/crystal-pg.git
-    version: 0.32.0+git.commit.c306b5876760f373c73d472769bc3cf296ed91ef
+    version: 0.32.0+git.commit.dbc942d78c3f7b46f26527d1ca3128015a7ce242
 
   radix:
     git: https://github.com/luislavena/radix.git
@@ -159,7 +159,7 @@ shards:
 
   redis: # Overridden
     git: https://github.com/jgaskins/redis.git
-    version: 0.16.0+git.commit.86f75dd9b30686618cc71e8fb68a5a6ac48cf722
+    version: 0.17.0+git.commit.86c49513de9a65a786e8a0cb7fa6b7a0ad6e4a59
 
   redis_cache_store:
     git: https://github.com/crystal-cache/redis_cache_store.git
