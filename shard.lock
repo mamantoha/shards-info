@@ -47,7 +47,7 @@ shards:
 
   crest:
     git: https://github.com/mamantoha/crest.git
-    version: 1.9.0+git.commit.16f09c13ae2eaef5f73a1277889c3580bb4e1d47
+    version: 1.9.1+git.commit.e1c449de15f4f42711ce0151edc8777b8881aba4
 
   db:
     git: https://github.com/crystal-lang/crystal-db.git
@@ -131,7 +131,7 @@ shards:
 
   lustra:
     git: https://github.com/crystal-garage/lustra.git
-    version: 0.18.3+git.commit.0174f4850dbd2cefa4f4355eda4fbbb734e188e1
+    version: 0.18.3+git.commit.27e5a087a556d31a10d35448f78861ac85942c09
 
   mosquito:
     git: https://github.com/mosquito-cr/mosquito.git
@@ -159,7 +159,7 @@ shards:
 
   redis: # Overridden
     git: https://github.com/jgaskins/redis.git
-    version: 0.17.0+git.commit.86c49513de9a65a786e8a0cb7fa6b7a0ad6e4a59
+    version: 0.17.0+git.commit.2073828bf67f3497695be55aca3c85ed0c4d7d8b
 
   redis_cache_store:
     git: https://github.com/crystal-cache/redis_cache_store.git
