@@ -7,7 +7,7 @@ shards:
 
   ameba:
     git: https://github.com/crystal-ameba/ameba.git
-    version: 1.8.0-dev+git.commit.e6f6f12ed4afcb87846d70150beca1b56b79da64
+    version: 1.8.0-dev+git.commit.34662ded8ad74540d885f03008f6e5b48612254f
 
   any_hash:
     git: https://github.com/sija/any_hash.cr.git
