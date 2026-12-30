@@ -24,6 +24,7 @@ require "ipapi"
 require "flag_emoji"
 
 require "../config/config"
+require "kemal-protection"
 require "./config"
 require "./request_context"
 require "./visitor_tracker"
@@ -38,6 +39,9 @@ require "./routes/*"
 
 ADMIN_SESSION_REFRESH_INTERVAL_SECONDS = 5_i64 * 60
 
+allowed_hosts = ENV["KEMAL_ENV"]? == "production" ? ["shards.info"] : ["localhost", "127.0.0.1", "::1"]
+use Kemal::Protection::HostAuthorization.new(allowed_hosts)
+use Kemal::Protection::HttpOrigin.new
 use Defense::Handler.new
 use VisitorTracker.new
 

@@ -47,7 +47,7 @@ shards:
 
   crest:
     git: https://github.com/mamantoha/crest.git
-    version: 1.9.1+git.commit.e1c449de15f4f42711ce0151edc8777b8881aba4
+    version: 1.9.1+git.commit.5e9a47ea02cbd43e30178f4df47b878bde738a58
 
   db:
     git: https://github.com/crystal-lang/crystal-db.git
@@ -117,6 +117,10 @@ shards:
     git: https://github.com/crystal-garage/kemal-kilt.git
     version: 0.1.1
 
+  kemal-protection:
+    git: https://github.com/crystal-garage/kemal-protection.git
+    version: 0.2.1
+
   kemal-session: # Overridden
     git: https://github.com/kemalcr/kemal-session.git
     version: 1.6.0+git.commit.49eb60e9756f534ac439fb505306b79597d24ab9
@@ -131,7 +135,7 @@ shards:
 
   lustra:
     git: https://github.com/crystal-garage/lustra.git
-    version: 0.18.3+git.commit.27e5a087a556d31a10d35448f78861ac85942c09
+    version: 0.18.3+git.commit.d3414095aac5f180f5858a33a3fb337e0d1c7e76
 
   mosquito:
     git: https://github.com/mosquito-cr/mosquito.git

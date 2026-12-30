@@ -18,6 +18,8 @@ dependencies:
   kemal:
     github: kemalcr/kemal
     version: ">= 1.7.0"
+  kemal-protection:
+    github: crystal-garage/kemal-protection
   redis:
     github: jgaskins/redis
   mosquito:
