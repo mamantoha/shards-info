@@ -26,7 +26,7 @@ module GithubHelpers
     user.synced_at = Time.utc
     user.save
   rescue Crest::NotFound
-    user.delete
+    user.delete_if_sync_enabled
   end
 
   def sync_github_repo(github_repo : Github::Repo) : Repository?
@@ -37,6 +37,8 @@ module GithubHelpers
       provider: "github",
       provider_id: github_user.id
     )
+
+    return if user.persisted? && user.sync_disabled
 
     assign_repository_user_attributes(user, github_user)
 
@@ -53,7 +55,7 @@ module GithubHelpers
     return repository unless repository.changed?
 
     repository.synced_at = Time.utc
-    repository.save!
+    return unless repository.save_for_sync!
 
     repository.tags = tags
 

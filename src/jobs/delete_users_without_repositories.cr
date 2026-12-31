@@ -2,8 +2,10 @@ class DeleteUsersWithoutRepositories < PeriodicJobWithErrorHandler
   run_every 1.day
 
   def perform
-    users = User.query.missing(:repositories)
-
-    users.each(&.delete)
+    User
+      .query
+      .sync_enabled
+      .where.not { id.in?(Repository.query.select(:user_id)) }
+      .delete_all
   end
 end

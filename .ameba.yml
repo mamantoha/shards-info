@@ -7,6 +7,7 @@ Metrics/CyclomaticComplexity:
   Enabled: true
   Excluded:
     - src/helpers/helpers.cr
+    - src/helpers/gitlab_helpers.cr
 
 Naming/BlockParameterName:
   Enabled: false

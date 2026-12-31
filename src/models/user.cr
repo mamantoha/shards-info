@@ -19,6 +19,7 @@ class User
   column email : String?
   column website : String?
   column ignore : Bool = false
+  column sync_disabled : Bool, presence: false
 
   has_many repositories : Repository
 
@@ -28,7 +29,20 @@ class User
     @delegator ||= UserDelegator.delegate(self)
   end
 
+  scope(:sync_enabled) { where(sync_disabled: false) }
+
+  def delete_if_sync_enabled
+    Lustra::SQL.transaction do
+      user = User.query.with_lock.find(id)
+      next if user.nil? || user.sync_disabled
+
+      user.delete
+    end
+  end
+
   def resync!
+    return if sync_disabled
+
     case provider
     when "github"
       GithubHelpers.resync_user(self)

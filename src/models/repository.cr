@@ -85,7 +85,22 @@ class Repository
     @delegator ||= RepositoryDelegator.delegate(self)
   end
 
+  scope(:sync_enabled) { where(user_id: User.query.sync_enabled.select(:id)) }
+
+  def save_for_sync! : Bool
+    Lustra::SQL.transaction do
+      # Serialize the final save with changes to the owner's sync flag.
+      owner = User.query.with_lock.find(user_id)
+      next false if owner.nil? || owner.sync_disabled
+
+      save!
+      true
+    end || false
+  end
+
   def resync!
+    return if user.sync_disabled
+
     case provider
     when "github"
       GithubHelpers.resync_repository(self)
