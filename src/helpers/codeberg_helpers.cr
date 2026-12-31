@@ -73,7 +73,7 @@ module CodebergHelpers
     user.synced_at = Time.utc
     user.save
   rescue Crest::NotFound
-    User.query.sync_enabled.where(id: user.id).delete_all
+    user.delete_if_sync_enabled
   end
 
   def assign_user_attributes(user : User, codeberg_owner : Forgejo::User)

@@ -26,7 +26,7 @@ module GithubHelpers
     user.synced_at = Time.utc
     user.save
   rescue Crest::NotFound
-    User.query.sync_enabled.where(id: user.id).delete_all
+    user.delete_if_sync_enabled
   end
 
   def sync_github_repo(github_repo : Github::Repo) : Repository?

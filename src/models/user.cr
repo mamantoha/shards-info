@@ -31,6 +31,15 @@ class User
 
   scope(:sync_enabled) { where(sync_disabled: false) }
 
+  def delete_if_sync_enabled
+    Lustra::SQL.transaction do
+      user = User.query.with_lock.find(id)
+      next if user.nil? || user.sync_disabled
+
+      user.delete
+    end
+  end
+
   def resync!
     return if sync_disabled
 

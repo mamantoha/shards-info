@@ -78,7 +78,7 @@ module GitlabHelpers
     user.synced_at = Time.utc
     user.save
   rescue Crest::NotFound
-    User.query.sync_enabled.where(id: user.id).delete_all
+    user.delete_if_sync_enabled
   end
 
   def sync_user_with_kind_group(user : User)
@@ -90,7 +90,7 @@ module GitlabHelpers
     user.synced_at = Time.utc
     user.save
   rescue Crest::NotFound
-    User.query.sync_enabled.where(id: user.id).delete_all
+    user.delete_if_sync_enabled
   end
 
   def assign_user_attributes(user : User, gitlab_user : Gitlab::User)
