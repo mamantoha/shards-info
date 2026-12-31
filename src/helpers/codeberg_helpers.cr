@@ -33,7 +33,7 @@ module CodebergHelpers
       provider_id: owner.id
     )
 
-    return if user.persisted? && user.sync_disabled
+    return if user.persisted? && user.sync_disabled?
 
     assign_user_attributes(user, owner)
 

@@ -38,7 +38,7 @@ module GithubHelpers
       provider_id: github_user.id
     )
 
-    return if user.persisted? && user.sync_disabled
+    return if user.persisted? && user.sync_disabled?
 
     assign_repository_user_attributes(user, github_user)
 

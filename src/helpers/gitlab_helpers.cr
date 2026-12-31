@@ -37,7 +37,7 @@ module GitlabHelpers
       provider_id: owner.id
     )
 
-    return if user.persisted? && user.sync_disabled
+    return if user.persisted? && user.sync_disabled?
 
     assign_project_owner_attributes(user, owner)
 

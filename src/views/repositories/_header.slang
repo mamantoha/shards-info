@@ -1,7 +1,7 @@
 div
   .page__heading
     .container.shard__header
-      - if repository.archived
+      - if repository.archived?
         .row
           .col
             .archived-repository.alert.alert-warning.text-center
@@ -13,7 +13,7 @@ div
             i.page__subheading
               = repository.decorate.latest_release
           span.small
-            - if repository.fork
+            - if repository.fork?
               | forked from
               - if (upstream_repository = repository.upstream_repository)
                 a href="#{upstream_repository.parent.decorate.show_path}"
@@ -35,7 +35,7 @@ div
                     i.fas.fa-sync
                     | Sync
                 li
-                  - if repository.ignore
+                  - if repository.ignore?
                     a.dropdown-item.js-action href="#" data-href="/admin/repositories/#{repository.id}/show" data-method="POST"
                       i.fas.fa-eye
                       | Show

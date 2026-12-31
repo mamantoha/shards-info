@@ -6,20 +6,20 @@
           button.btn.btn-danger.dropdown-toggle type="button" id="dropdownUserActionsMenuButton" data-bs-toggle="dropdown" aria-expanded="false"
             | Actions
           ul.dropdown-menu aria-labelledby="dropdownUserActionsMenuButton"
-            - unless user.sync_disabled
+            - unless user.sync_disabled?
               li
                 a.dropdown-item.js-action href="#" data-href="/admin/users/#{user.id}/sync" data-method="POST"
                   i.fas.fa-sync
                   | Sync
             li
               form action="/admin/users/#{user.id}/repository_sync" method="post"
-                button.dropdown-item type="submit" name="sync_disabled" value="#{!user.sync_disabled}"
-                  = user.sync_disabled ? "Enable repository sync" : "Disable repository sync"
+                button.dropdown-item type="submit" name="sync_disabled" value="#{!user.sync_disabled?}"
+                  = user.sync_disabled? ? "Enable repository sync" : "Disable repository sync"
             li
               form action="/admin/users/#{user.id}/delete_repositories" method="post" onsubmit="return confirm('Remove all repositories for this user from shards.info? Repositories can be imported again if sync is enabled.')"
                 button.dropdown-item.text-danger type="submit" Remove all repositories
             li
-              - if user.ignore
+              - if user.ignore?
                 a.dropdown-item.js-action href="#" data-href="/admin/users/#{user.id}/show" data-method="POST"
                   i.fas.fa-eye
                   | Show

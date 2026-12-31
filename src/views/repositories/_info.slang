@@ -26,7 +26,7 @@
               i class="#{repository.provider_icon}"
               a href="#{repository.decorate.show_path}" data-bs-toggle="popover" data-bs-custom-class="repository-popover" data-bs-trigger="hover" data-bs-placement="right" data-bs-html="true" data-bs-content="#{render("src/views/repositories/_tooltip.slang")}"
                 = repository.name
-              - if repository.fork
+              - if repository.fork?
                 i class="fas fa-code-fork align-middle fa-xs"
 
 .row
@@ -43,7 +43,7 @@
               i class="#{repository.provider_icon}"
               a href="#{repository.decorate.show_path}" data-bs-toggle="popover" data-bs-custom-class="repository-popover" data-bs-trigger="hover" data-bs-placement="right" data-bs-html="true" data-bs-content="#{render("src/views/repositories/_tooltip.slang")}"
                 = repository.name
-              - if repository.fork
+              - if repository.fork?
                 i class="fas fa-code-fork align-middle fa-xs"
         - if dependents_count > 10
           .shard__see_all_link
@@ -62,7 +62,7 @@
               i class="#{repository.provider_icon}"
               a href="#{repository.decorate.show_path}" data-bs-toggle="popover" data-bs-custom-class="repository-popover" data-bs-trigger="hover" data-bs-placement="right" data-bs-html="true" data-bs-content="#{render("src/views/repositories/_tooltip.slang")}"
                 = repository.name
-              - if repository.fork
+              - if repository.fork?
                 i class="fas fa-code-fork align-middle fa-xs"
 
 .row

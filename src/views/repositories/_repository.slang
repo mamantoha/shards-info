@@ -10,7 +10,7 @@
   .width-full
     .shards__shard_info
       .small.text-secondary
-        - if repository.fork
+        - if repository.fork?
           | forked from
           - if (upstream_repository = repository.upstream_repository)
             a href="#{upstream_repository.parent.decorate.show_path}"
@@ -21,7 +21,7 @@
             == "#{repository.user.login}/<span class='text-normal'>#{repository.name}</span>"
           - else
             == repository.name
-        - if repository.archived
+        - if repository.archived?
           span.archived-badge.badge.bg-warning.text-light
             | Archived
 

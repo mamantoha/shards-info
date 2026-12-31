@@ -91,7 +91,7 @@ class Repository
     Lustra::SQL.transaction do
       # Serialize the final save with changes to the owner's sync flag.
       owner = User.query.with_lock.find(user_id)
-      next false if owner.nil? || owner.sync_disabled
+      next false if owner.nil? || owner.sync_disabled?
 
       save!
       true
@@ -99,7 +99,7 @@ class Repository
   end
 
   def resync!
-    return if user.sync_disabled
+    return if user.sync_disabled?
 
     case provider
     when "github"

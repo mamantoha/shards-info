@@ -126,7 +126,7 @@ router.namespace "/admin" do
       id = env.params.url["id"]
 
       if repository = Repository.find(id)
-        if repository.user.sync_disabled
+        if repository.user.sync_disabled?
           env.flash["notice"] = "Repository sync is disabled for this owner."
         else
           repository.resync!
@@ -417,7 +417,7 @@ router.namespace "/admin" do
       id = env.params.url["id"]
 
       if user = User.find(id)
-        if user.sync_disabled
+        if user.sync_disabled?
           env.flash["notice"] = "Sync is disabled for this user."
         else
           user.resync!
