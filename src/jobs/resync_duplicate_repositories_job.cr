@@ -4,6 +4,7 @@ class ResyncDuplicateRepositoriesJob < PeriodicJobWithErrorHandler
   def perform
     duplicate_paths = Repository
       .query
+      .sync_enabled
       .group_by(:provider)
       .group_by(:user_id)
       .group_by(:name)

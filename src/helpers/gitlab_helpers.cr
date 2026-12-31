@@ -37,6 +37,8 @@ module GitlabHelpers
       provider_id: owner.id
     )
 
+    return if user.persisted? && user.sync_disabled
+
     assign_project_owner_attributes(user, owner)
 
     user.synced_at = Time.utc if user.changed?
@@ -52,7 +54,7 @@ module GitlabHelpers
     return repository unless repository.changed?
 
     repository.synced_at = Time.utc
-    repository.save!
+    return unless repository.save_for_sync!
 
     repository.tags = tags
 
@@ -76,7 +78,7 @@ module GitlabHelpers
     user.synced_at = Time.utc
     user.save
   rescue Crest::NotFound
-    user.delete
+    User.query.sync_enabled.where(id: user.id).delete_all
   end
 
   def sync_user_with_kind_group(user : User)
@@ -88,7 +90,7 @@ module GitlabHelpers
     user.synced_at = Time.utc
     user.save
   rescue Crest::NotFound
-    user.delete
+    User.query.sync_enabled.where(id: user.id).delete_all
   end
 
   def assign_user_attributes(user : User, gitlab_user : Gitlab::User)

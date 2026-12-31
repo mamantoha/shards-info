@@ -19,6 +19,7 @@ class User
   column email : String?
   column website : String?
   column ignore : Bool = false
+  column sync_disabled : Bool, presence: false
 
   has_many repositories : Repository
 
@@ -28,7 +29,11 @@ class User
     @delegator ||= UserDelegator.delegate(self)
   end
 
+  scope(:sync_enabled) { where(sync_disabled: false) }
+
   def resync!
+    return if sync_disabled
+
     case provider
     when "github"
       GithubHelpers.resync_user(self)

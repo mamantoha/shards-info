@@ -33,6 +33,8 @@ module CodebergHelpers
       provider_id: owner.id
     )
 
+    return if user.persisted? && user.sync_disabled
+
     assign_user_attributes(user, owner)
 
     user.synced_at = Time.utc if user.changed?
@@ -48,7 +50,7 @@ module CodebergHelpers
     return repository unless repository.changed?
 
     repository.synced_at = Time.utc
-    repository.save!
+    return unless repository.save_for_sync!
 
     repository.tags = tags
 
@@ -71,7 +73,7 @@ module CodebergHelpers
     user.synced_at = Time.utc
     user.save
   rescue Crest::NotFound
-    user.delete
+    User.query.sync_enabled.where(id: user.id).delete_all
   end
 
   def assign_user_attributes(user : User, codeberg_owner : Forgejo::User)

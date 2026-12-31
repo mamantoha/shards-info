@@ -126,9 +126,12 @@ router.namespace "/admin" do
       id = env.params.url["id"]
 
       if repository = Repository.find(id)
-        repository.resync!
-
-        env.flash["notice"] = "Repository was successfully synced."
+        if repository.user.sync_disabled
+          env.flash["notice"] = "Repository sync is disabled for this owner."
+        else
+          repository.resync!
+          env.flash["notice"] = "Repository was successfully synced."
+        end
 
         redirect_url =
           env.request.headers["Referer"]? ||
@@ -393,13 +396,33 @@ router.namespace "/admin" do
   end
 
   namespace "/users" do
+    post "/:id/repository_sync" do |env|
+      user = User.find!(env.params.url["id"])
+      sync_disabled = env.params.body["sync_disabled"] == "true"
+      user.update!(sync_disabled: sync_disabled)
+
+      env.flash["notice"] = sync_disabled ? "Repository sync disabled." : "Repository sync enabled."
+      env.redirect("/#{user.provider}/#{user.login}")
+    end
+
+    post "/:id/delete_repositories" do |env|
+      user = User.find!(env.params.url["id"])
+      deleted_count = user.repositories.delete_all
+
+      env.flash["notice"] = "Deleted #{Helpers.pluralize(deleted_count, "repository", "repositories")}."
+      env.redirect("/#{user.provider}/#{user.login}")
+    end
+
     post "/:id/sync" do |env|
       id = env.params.url["id"]
 
       if user = User.find(id)
-        user.resync!
-
-        env.flash["notice"] = "User was successfully synced."
+        if user.sync_disabled
+          env.flash["notice"] = "Sync is disabled for this user."
+        else
+          user.resync!
+          env.flash["notice"] = "User was successfully synced."
+        end
 
         redirect_url =
           env.request.headers["Referer"]? ||

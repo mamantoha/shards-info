@@ -5,6 +5,7 @@ class ResyncRepositoriesJob < PeriodicJobWithErrorHandler
     repositories =
       Repository
         .query
+        .sync_enabled
         .order_by(synced_at: :asc)
         .order_by("repositories.id", :asc)
         .limit(50)

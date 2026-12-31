@@ -511,7 +511,8 @@ CREATE TABLE public.users (
     email text,
     website text,
     ignore boolean DEFAULT false NOT NULL,
-    path text
+    path text,
+    sync_disabled boolean DEFAULT false NOT NULL
 );
 
 
@@ -1180,6 +1181,7 @@ INSERT INTO public.__lustra_metadatas VALUES ('migration', '1770374223');
 INSERT INTO public.__lustra_metadatas VALUES ('migration', '1785151135');
 INSERT INTO public.__lustra_metadatas VALUES ('migration', '1788438428');
 INSERT INTO public.__lustra_metadatas VALUES ('migration', '1789372613');
+INSERT INTO public.__lustra_metadatas VALUES ('migration', '1798723493');
 
 
 --

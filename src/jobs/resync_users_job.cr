@@ -4,6 +4,7 @@ class ResyncUsersJob < PeriodicJobWithErrorHandler
   def perform
     users = User
       .query
+      .sync_enabled
       .order_by(synced_at: :asc)
       .order_by("users.id", :asc)
       .limit(100)
