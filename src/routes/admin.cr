@@ -70,6 +70,13 @@ router.namespace "/admin" do
     render "src/views/admin/index.slang", "src/views/layouts/layout.slang"
   end
 
+  post "/stats/reset_cache" do |env|
+    STATS_CACHE_KEYS.each_value { |key| CACHE.delete(key) }
+
+    env.flash["notice"] = "Chart cache cleared."
+    env.redirect("/stats")
+  end
+
   get "/admins" do |env|
     per_page = 20
     page, offset = Helpers.pagination(env, per_page) || raise Kemal::Exceptions::RouteNotFound.new(env)

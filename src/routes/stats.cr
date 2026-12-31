@@ -1,3 +1,14 @@
+STATS_CACHE_KEYS = {
+  created_at:                  "stats:created_at",
+  last_activity_at:            "stats:last_activity_at_json",
+  repositories_growth:         "stats:repositories_growth",
+  direct_dependencies:         "stats:direct_dependencies",
+  reverse_dependencies:        "stats:reverse_dependencies",
+  user_repositories_count:     "stats:user_repositories_count",
+  repositories_provider_count: "stats:repositories_provider_count",
+  users_provider_count:        "stats:users_provider_count",
+}
+
 router = Kemal::Router.new
 
 router.namespace "/stats" do
@@ -12,7 +23,7 @@ router.namespace "/stats" do
   end
 
   get "/created_at" do
-    CACHE.fetch("stats:created_at", expires_in: expires_in) do
+    CACHE.fetch(STATS_CACHE_KEYS[:created_at], expires_in: expires_in) do
       Repository
         .query
         .group_by("year_month")
@@ -29,7 +40,7 @@ router.namespace "/stats" do
   end
 
   get "/last_activity_at" do
-    CACHE.fetch("stats:last_activity_at_json", expires_in: expires_in) do
+    CACHE.fetch(STATS_CACHE_KEYS[:last_activity_at], expires_in: expires_in) do
       Repository
         .query
         .group_by("year_month")
@@ -48,7 +59,7 @@ router.namespace "/stats" do
   get "/repositories_growth" do
     # Calculates the cumulative count of repositories created before and on each year-month date,
     # including months with no repositories
-    CACHE.fetch("stats:repositories_growth", expires_in: expires_in) do
+    CACHE.fetch(STATS_CACHE_KEYS[:repositories_growth], expires_in: expires_in) do
       hsh = {} of String => Int64
 
       # https://github.com/crystal-lang/crystal was created on November 27, 2012
@@ -81,7 +92,7 @@ router.namespace "/stats" do
 
   # Number of direct dependencies
   get "/direct_dependencies" do
-    CACHE.fetch("stats:direct_dependencies", expires_in: expires_in) do
+    CACHE.fetch(STATS_CACHE_KEYS[:direct_dependencies], expires_in: expires_in) do
       hsh = {} of Int64 => Int64
 
       repository_dependency_counts = Lustra::SQL
@@ -108,7 +119,7 @@ router.namespace "/stats" do
 
   # Number of transitive reverse dependencies
   get "/reverse_dependencies" do
-    CACHE.fetch("stats:reverse_dependencies", expires_in: expires_in) do
+    CACHE.fetch(STATS_CACHE_KEYS[:reverse_dependencies], expires_in: expires_in) do
       hsh = {} of String => Int64
 
       select_dependency_range = <<-SQL
@@ -143,7 +154,7 @@ router.namespace "/stats" do
   end
 
   get "/user_repositories_count" do
-    CACHE.fetch("stats:user_repositories_count", expires_in: expires_in) do
+    CACHE.fetch(STATS_CACHE_KEYS[:user_repositories_count], expires_in: expires_in) do
       hsh = {} of Int64 => Int64
 
       user_repository_counts = Lustra::SQL
@@ -168,7 +179,7 @@ router.namespace "/stats" do
   end
 
   get "/repositories_provider_count" do
-    CACHE.fetch("stats:repositories_provider_count", expires_in: expires_in) do
+    CACHE.fetch(STATS_CACHE_KEYS[:repositories_provider_count], expires_in: expires_in) do
       Repository
         .query
         .group_by("provider")
@@ -182,7 +193,7 @@ router.namespace "/stats" do
   end
 
   get "/users_provider_count" do
-    CACHE.fetch("stats:users_provider_count", expires_in: expires_in) do
+    CACHE.fetch(STATS_CACHE_KEYS[:users_provider_count], expires_in: expires_in) do
       User
         .query
         .group_by("provider")

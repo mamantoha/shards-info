@@ -7,6 +7,10 @@ div
         ' Crystal shards and repositories ecosystem statistics
 
 .container
+  - if current_admin?(env)
+    form.mb-3.text-end action="/admin/stats/reset_cache" method="post"
+      button.btn.btn-outline-secondary type="submit" Reset chart cache
+
   .row.mb-4
     .col-md-4#stats-repositories-count
       .card.h-100
