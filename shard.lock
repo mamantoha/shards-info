@@ -7,7 +7,7 @@ shards:
 
   ameba:
     git: https://github.com/crystal-ameba/ameba.git
-    version: 1.8.0-dev+git.commit.34662ded8ad74540d885f03008f6e5b48612254f
+    version: 1.8.0-dev+git.commit.28fad77f220d1049d01b39681d0680e2bdc0feff
 
   any_hash:
     git: https://github.com/sija/any_hash.cr.git
@@ -135,7 +135,7 @@ shards:
 
   lustra:
     git: https://github.com/crystal-garage/lustra.git
-    version: 0.18.3+git.commit.584a8d3a8cb3e2239d7587e2f4f75d42f486eb01
+    version: 0.18.3+git.commit.4af72116ed112253f7fcceb26e3301811a68c529
 
   mosquito:
     git: https://github.com/mosquito-cr/mosquito.git
