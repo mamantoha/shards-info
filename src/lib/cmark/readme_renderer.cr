@@ -70,7 +70,7 @@ class ReadmeRenderer < Cmark::HTMLRenderer
       if @options.unsafe? || !(UNSAFE_URL_REGEX === url)
         out raw_url(url) unless url.nil?
       end
-      unless title.try &.empty?
+      unless title.try(&.empty?)
         out %(" title=")
         out escape_html(title)
       end
@@ -88,7 +88,7 @@ class ReadmeRenderer < Cmark::HTMLRenderer
       if @options.unsafe? || !(UNSAFE_URL_REGEX === url)
         out raw_url(url)
       end
-      unless title.try &.empty?
+      unless title.try(&.empty?)
         out %(" title=")
         out escape_html(title)
       end
